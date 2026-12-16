@@ -1,0 +1,36 @@
+# 电商销售经营分析练习项目
+
+## 数据说明
+本项目为教学用模拟数据，时间范围：2025-01-01 至 2025-06-30。
+订单数：2,643
+订单商品明细行数：4,362
+商品数：30
+客户数：1,000
+流量记录数：724
+
+## 文件
+- 电商销售经营分析_练习数据.xlsx：包含 Orders、Order_Items、Products、Customers、Traffic、字段说明 六个工作表
+- SQL练习起步.sql：SQLite 入门查询示例
+
+## 表关系
+- Orders.customer_id -> Customers.customer_id
+- Order_Items.order_id -> Orders.order_id
+- Order_Items.product_id -> Products.product_id
+- Orders.channel + 日期 -> Traffic.channel + date
+
+## 重要口径
+- 本项目的模拟销售额：仅统计 status='已完成' 的订单，汇总 Order_Items.net_amount。
+- 商品成本：汇总已完成订单的 Order_Items.cost_amount。
+- 商品毛利：销售额 - 商品成本。未扣除广告、物流、平台等费用，不等于净利润。
+- 订单量：按 Orders.order_id 去重计数。
+- 客单价：销售额 / 已完成订单数。
+- 转化率：订单量 / UV（需按日期和渠道对齐；本模拟数据用于练习，非严格用户级归因）。
+
+## 建议软件
+- Excel 2019
+- Python + pandas + openpyxl
+- SQLite（可使用 DB Browser for SQLite）
+- Power BI Desktop
+
+## 学习要求
+不要直接复制网上答案。先根据每阶段任务独立完成，再对照讲解。
